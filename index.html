@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Locatif Lille</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%239c3b32'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white'>L</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-line">
+          <div class="kicker">Locatif Lille</div>
+          <h1>Tu construis ton projet locatif&nbsp;?</h1>
+        </div>
+        <p class="lede">Adresse, quartiers, chiffres du bien, puis la liste des prochaines étapes.</p>
+      </header>
+
+      <nav class="steps" aria-label="Étapes">
+        <button type="button" class="step active" data-step="1"><strong>1. Quartier</strong>Comparer</button>
+        <button type="button" class="step" data-step="2"><strong>2. Projet</strong>Chiffrer</button>
+        <button type="button" class="step" data-step="3"><strong>3. Plan</strong>Agir</button>
+      </nav>
+
+      <section id="step-area" class="panel">
+        <p class="lede" id="area-intro">Cherche une adresse, ou ouvre une piste et compare les quartiers.</p>
+        <div class="field">
+          <label for="address-search">Adresse du bien</label>
+          <input id="address-search" type="search" placeholder="Ex. 12 rue des Stations, Lille" autocomplete="off" />
+          <span class="hint">La recherche interroge les bases publiques : adresse, cadastre, ventes, DPE, bâtiment, loyers, copropriété, urbanisme et risques.</span>
+        </div>
+        <div id="address-suggest" class="suggest"></div>
+        <div id="address-status" class="notice hidden"></div>
+        <div id="address-result"></div>
+        <div class="field">
+          <label for="area-search">Chercher un quartier</label>
+          <input id="area-search" type="search" placeholder="Ex. Fives, Vauban, Wazemmes…" />
+        </div>
+        <div class="chips" id="profile-chips"></div>
+        <p class="hint source-note">Repères Figaro Immobilier, estimations au 1er novembre 2026. Fives : médiane appartement. Ce sont des ordres de grandeur, pas une estimation de ton bien.</p>
+        <div id="area-notice" class="notice hidden"></div>
+        <h2 class="picked-title">Pistes de départ</h2>
+        <div id="starters" class="starters"></div>
+        <div id="areas" class="areas"></div>
+        <div id="picked-areas"></div>
+        <div id="compare"></div>
+        <div id="listing-search"></div>
+        <div class="row-actions actions">
+          <button class="secondary" id="to-project" type="button">Chiffrer le projet</button>
+        </div>
+      </section>
+
+      <section id="step-project" class="panel hidden">
+        <div class="list-head">
+          <div>
+            <h2>Chiffres du projet</h2>
+            <p class="lede" id="project-intro">Renseigne le bien. Les totaux se mettent à jour tout seuls.</p>
+          </div>
+        </div>
+        <form id="project-form" class="form-grid"></form>
+        <div id="live-results" class="results"></div>
+        <div id="listing-search-project"></div>
+        <div class="row-actions actions">
+          <button class="secondary" id="to-plan" type="button">Voir le plan</button>
+          <button class="ghost" id="back-area" type="button">Changer de quartier</button>
+        </div>
+      </section>
+
+      <section id="step-plan" class="panel hidden">
+        <div class="list-head">
+          <div>
+            <h2>Plan du projet</h2>
+            <p class="lede" id="plan-intro"></p>
+          </div>
+        </div>
+        <div id="plan-summary"></div>
+        <div id="alerts"></div>
+        <div id="checklist"></div>
+        <label class="legend" for="share-text">Texte à copier ou partager</label>
+        <textarea id="share-text" class="share-box" readonly></textarea>
+        <div class="row-actions actions">
+          <button class="primary" id="copy-plan" type="button">Copier le plan</button>
+          <button class="secondary" id="share-plan" type="button">Partager le plan</button>
+          <button class="ghost" id="export-plan" type="button">Exporter la fiche</button>
+          <button class="ghost" id="back-project" type="button">Modifier les chiffres</button>
+        </div>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="data.js"></script>
+    <script src="calc.js"></script>
+    <script src="public.js"></script>
+    <script src="listings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
